@@ -1,0 +1,101 @@
+{
+  "interns": [
+    {
+      "id": 1,
+      "firstname": "Léo",
+      "lastname": "Dubois",
+      "email": "leo@company.com",
+      "managerId": 1,
+      "isRemunerate": true,
+      "remuneration": 1200,
+      "department": "Informatique"
+    },
+    {
+      "id": 2,
+      "firstname": "Sarah",
+      "lastname": "Bernard",
+      "email": "sarah@company.com",
+      "managerId": 1,
+      "isRemunerate": false,
+      "remuneration": 0,
+      "department": "Informatique"
+    },
+    {
+      "id": 3,
+      "firstname": "Mohammed",
+      "lastname": "Ali",
+      "email": "mohammed@company.com",
+      "managerId": 2,
+      "isRemunerate": true,
+      "remuneration": 1000,
+      "department": "Marketing"
+    },
+    {
+      "id": 4,
+      "firstname": "Julie",
+      "lastname": "Moreau",
+      "email": "julie@company.com",
+      "managerId": 4,
+      "isRemunerate": true,
+      "remuneration": 1100,
+      "department": "Finance"
+    },
+    {
+      "id": 5,
+      "firstname": "Thomas",
+      "lastname": "Garcia",
+      "email": "thomas@company.com",
+      "managerId": 5,
+      "isRemunerate": false,
+      "remuneration": 0,
+      "department": "Informatique"
+    }
+  ],
+  "employees": [
+    {
+      "id": 1,
+      "firstname": "Alice",
+      "lastname": "Martin",
+      "email": "alice@company.com",
+      "department": "Informatique",
+      "salary": 2800,
+      "active": true
+    },
+    {
+      "id": 2,
+      "firstname": "Bob",
+      "lastname": "Dupont",
+      "email": "bob@company.com",
+      "department": "Marketing",
+      "salary": 2500,
+      "active": true
+    },
+    {
+      "id": 3,
+      "firstname": "Clara",
+      "lastname": "Nguyen",
+      "email": "clara@company.com",
+      "department": "RH",
+      "salary": 2600,
+      "active": false
+    },
+    {
+      "id": 4,
+      "firstname": "David",
+      "lastname": "Leroy",
+      "email": "david@company.com",
+      "department": "Finance",
+      "salary": 3100,
+      "active": true
+    },
+    {
+      "id": 5,
+      "firstname": "Emma",
+      "lastname": "Petit",
+      "email": "emma@company.com",
+      "department": "Informatique",
+      "salary": 2950,
+      "active": true
+    }
+  ]
+}

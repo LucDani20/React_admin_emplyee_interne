@@ -1,7 +1,3 @@
-# Réponses aux questions — React-Admin
-
----
-
 ## Partie 1 — CRUD Employés
 
 ### Exercice 1 — Configuration

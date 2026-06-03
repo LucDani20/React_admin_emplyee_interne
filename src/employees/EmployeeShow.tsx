@@ -10,6 +10,7 @@ import {
   ListButton,
   EditButton,
 } from "react-admin";
+import { Stack } from "@mui/material";
 import { InternsByManager } from "./InternsByManager";
 import { DepartmentStats } from "./DepartmentStats";
 
@@ -27,19 +28,23 @@ export const EmployeeShow = () => (
   >
     <TabbedShowLayout>
       <Tab label="Informations personnelles">
-        <TextField source="id" label="ID" />
-        <TextField source="firstname" label="Prénom" />
-        <TextField source="lastname" label="Nom" />
-        <EmailField source="email" label="Email" />
+        <Stack spacing={1} sx={{ mt: 1 }}>
+          <TextField source="id" label="ID" />
+          <TextField source="firstname" label="Prénom" />
+          <TextField source="lastname" label="Nom" />
+          <EmailField source="email" label="Email" />
+        </Stack>
       </Tab>
       <Tab label="Employé">
-        <TextField source="department" label="Département" />
-        <NumberField
-          source="salary"
-          label="Salaire"
-          options={{ style: "currency", currency: "EUR" }}
-        />
-        <BooleanField source="active" label="Actif" />
+        <Stack spacing={1} sx={{ mt: 1 }}>
+          <TextField source="department" label="Département" />
+          <NumberField
+            source="salary"
+            label="Salaire"
+            options={{ style: "currency", currency: "EUR" }}
+          />
+          <BooleanField source="active" label="Actif" />
+        </Stack>
       </Tab>
       <Tab label="Stagiaires encadrés">
         <InternsByManager />

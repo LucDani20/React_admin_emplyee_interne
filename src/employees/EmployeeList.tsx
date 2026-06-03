@@ -33,7 +33,13 @@ export const EmployeeList = () => (
     sort={{ field: "id", order: "ASC" }}
     title="Liste des Employés"
   >
-    <Datagrid rowClick="show">
+    <Datagrid
+      rowClick="show"
+      sx={{
+        "& .RaDatagrid-rowOdd": { backgroundColor: "#f8fafc" },
+        "& .RaDatagrid-rowEven": { backgroundColor: "white" },
+      }}
+    >
       <TextField source="firstname" label="Prénom" />
       <TextField source="lastname" label="Nom" />
       <EmailField source="email" label="Email" />

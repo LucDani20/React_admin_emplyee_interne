@@ -1,5 +1,7 @@
 import { useRecordContext, useUpdate } from "react-admin";
 import { Button } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
 
 export const QuickStatusToggle = () => {
   const record = useRecordContext();
@@ -16,11 +18,13 @@ export const QuickStatusToggle = () => {
 
   return (
     <Button
-      variant="contained"
+      variant="outlined"
       color={record.active ? "success" : "error"}
       onClick={handleToggle}
       disabled={isPending}
       size="small"
+      startIcon={record.active ? <CheckCircleIcon /> : <CancelIcon />}
+      sx={{ minWidth: 120 }}
     >
       {record.active ? "Désactiver" : "Activer"}
     </Button>

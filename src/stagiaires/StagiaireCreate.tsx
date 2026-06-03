@@ -10,6 +10,7 @@ import {
   required,
   email,
 } from "react-admin";
+import { Divider, Typography } from "@mui/material";
 
 const departmentChoices = [
   { id: "Informatique", name: "Informatique" },
@@ -23,6 +24,10 @@ const InternCreateForm = () => {
 
   return (
     <>
+      <Typography variant="h6" sx={{ mt: 1, mb: 0.5 }}>
+        Informations personnelles
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <TextInput
         source="firstname"
         label="Prénom"
@@ -44,6 +49,10 @@ const InternCreateForm = () => {
         ]}
         fullWidth
       />
+      <Typography variant="h6" sx={{ mt: 3, mb: 0.5 }}>
+        Informations du stage
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <SelectInput
         source="department"
         label="Département"

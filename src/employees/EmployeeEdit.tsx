@@ -1,6 +1,3 @@
-// src/employees/EmployeeEdit.tsx
-// Formulaire de modification d'un employé existant
-
 import {
   Edit,
   SimpleForm,
@@ -13,6 +10,7 @@ import {
   email,
   useRecordContext,
 } from "react-admin";
+import { Divider, Typography } from "@mui/material";
 
 const departmentChoices = [
   { id: "Informatique", name: "Informatique" },
@@ -22,16 +20,18 @@ const departmentChoices = [
 ];
 
 const EmployeeTitle = () => {
-
   const record = useRecordContext();
   if (!record) return <span>Modifier un employé</span>;
-
   return <span>Modifier : {record.firstname} {record.lastname}</span>;
 };
 
 export const EmployeeEdit = () => (
   <Edit title={<EmployeeTitle />}>
     <SimpleForm>
+      <Typography variant="h6" sx={{ mt: 1, mb: 0.5 }}>
+        Informations personnelles
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <TextInput
         source="firstname"
         label="Prénom"
@@ -53,6 +53,10 @@ export const EmployeeEdit = () => (
         ]}
         fullWidth
       />
+      <Typography variant="h6" sx={{ mt: 3, mb: 0.5 }}>
+        Informations professionnelles
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <SelectInput
         source="department"
         label="Département"

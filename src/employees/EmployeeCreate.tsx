@@ -1,4 +1,3 @@
-
 import {
   Create,
   SimpleForm,
@@ -10,6 +9,7 @@ import {
   minValue,
   email,
 } from "react-admin";
+import { Divider, Typography } from "@mui/material";
 
 const departmentChoices = [
   { id: "Informatique", name: "Informatique" },
@@ -21,9 +21,13 @@ const departmentChoices = [
 export const EmployeeCreate = () => (
   <Create
     title="Créer un employé"
-    redirect="list"  
+    redirect="list"
   >
     <SimpleForm>
+      <Typography variant="h6" sx={{ mt: 1, mb: 0.5 }}>
+        Informations personnelles
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <TextInput
         source="firstname"
         label="Prénom"
@@ -45,6 +49,10 @@ export const EmployeeCreate = () => (
         ]}
         fullWidth
       />
+      <Typography variant="h6" sx={{ mt: 3, mb: 0.5 }}>
+        Informations professionnelles
+      </Typography>
+      <Divider sx={{ mb: 2 }} />
       <SelectInput
         source="department"
         label="Département"

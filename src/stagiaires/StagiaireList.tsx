@@ -22,7 +22,9 @@ import {
   DialogActions,
   Button,
   TextField as MuiTextField,
+  Typography,
 } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 
 const stagiaireFilters = [
   <SearchInput source="q" alwaysOn />,
@@ -81,7 +83,13 @@ export const StagiaireList = () => {
         sort={{ field: "id", order: "ASC" }}
         title="Liste des Stagiaires"
       >
-        <Datagrid rowClick="show">
+        <Datagrid
+          rowClick="show"
+          sx={{
+            "& .RaDatagrid-rowOdd": { backgroundColor: "#f8fafc" },
+            "& .RaDatagrid-rowEven": { backgroundColor: "white" },
+          }}
+        >
           <TextField source="firstname" label="Prénom" />
           <TextField source="lastname" label="Nom" />
           <EmailField source="email" label="Email" />
@@ -99,16 +107,26 @@ export const StagiaireList = () => {
           <DeleteButton label="Supprimer" />
         </Datagrid>
       </List>
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={() => setOpen(true)}
-        style={{ margin: "1rem" }}
+      <div style={{ display: "flex", justifyContent: "flex-end", padding: "0 1rem 1rem" }}>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={() => setOpen(true)}
+          startIcon={<AddIcon />}
+        >
+          Ajouter stagiaire rapide
+        </Button>
+      </div>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        maxWidth="sm"
+        fullWidth
+        PaperProps={{ sx: { borderRadius: 3 } }}
       >
-        Ajouter stagiaire rapide
-      </Button>
-      <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>Ajouter stagiaire rapide</DialogTitle>
+        <DialogTitle>
+          <Typography variant="h6">Ajouter un stagiaire rapide</Typography>
+        </DialogTitle>
         <DialogContent>
           <MuiTextField
             label="Prénom"
@@ -116,6 +134,7 @@ export const StagiaireList = () => {
             onChange={(e) => setFirstname(e.target.value)}
             fullWidth
             margin="normal"
+            required
           />
           <MuiTextField
             label="Nom"
@@ -123,6 +142,7 @@ export const StagiaireList = () => {
             onChange={(e) => setLastname(e.target.value)}
             fullWidth
             margin="normal"
+            required
           />
           <MuiTextField
             label="ID du manager"
@@ -131,10 +151,13 @@ export const StagiaireList = () => {
             onChange={(e) => setManagerId(e.target.value)}
             fullWidth
             margin="normal"
+            required
           />
         </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpen(false)}>Annuler</Button>
+        <DialogActions sx={{ p: 2, pt: 0 }}>
+          <Button onClick={() => setOpen(false)} color="inherit">
+            Annuler
+          </Button>
           <Button
             onClick={handleQuickCreate}
             variant="contained"
